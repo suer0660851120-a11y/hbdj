@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday - Spotify Player Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for Clean & Cute Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ================= SECTION 1: INTRO REEL STRIP ================= -->
+  <div id="introScreen" class="intro-screen">
+    <div class="intro-content">
+      <div class="tag-badge"><i class="fa-solid fa-gift"></i> 25/08/2026</div>
+      <h1 class="intro-title">HAPPY BIRTHDAY TO JANJIRA!</h1>
+      <p class="intro-subtitle">สุขสันต์วันเกิดนะครับคนสวย 💖</p>
+      
+      <!-- Film Strip Animation Preview -->
+      <div class="film-container">
+        <div class="film-strip">
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+          <div class="film-frame"><img src="05.jpg" alt="Memory 1"></div>
+          <div class="film-frame"><img src="06jpg.jpg" alt="Memory 2"></div>
+          <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        </div>
+      </div>
+
+      <button class="btn-start" onclick="startApp()">
+        <span>เปิดของขวัญวันเกิด</span> <i class="fa-solid fa-circle-play"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container" id="mainApp">
+    
+    <!-- HEADER NAVBAR -->
+    <header class="app-header">
+      <div class="nav-left"><i class="fa-solid fa-chevron-down"></i></div>
+      <div class="nav-title">PLAYING FROM PLAYLIST</div>
+      <div class="nav-right"><i class="fa-solid fa-ellipsis-vertical"></i></div>
+    </header>
+
+    <!-- ================= SECTION 2: MUSIC PLAYER (VIDEO LOOP) ================= -->
+    <section class="player-section">
+      <!-- Video Booth Album Art -->
+      <div class="album-art-wrapper">
+        <video id="bgVideo" autoplay loop muted playsinline class="album-video">
+          <source src="02.mp4" type="video/mp4">
+          <!-- Fallback image if video fails to load -->
+          <img src="05.jpg" alt="Album Cover">
+        </video>
+        <div class="now-playing-badge"><i class="fa-solid fa-heart"></i> HBD EDITION</div>
+      </div>
+
+      <!-- Track Info -->
+      <div class="track-info">
+        <div class="track-details">
+          <h2 class="track-title">❤️ Happy Birthday My Sweet 😘</h2>
+          <p class="track-artist">สุขสันต์วันเกิดนะครับแฟน • 25.08.2026</p>
+        </div>
+        <button class="btn-like" id="likeBtn" onclick="toggleLike()">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+      </div>
+
+      <!-- Progress Bar (เพิ่ม id="progressBarBg" และหัวหมุดปุ่มลาก) -->
+      <div class="progress-area">
+        <div class="progress-bar-bg" id="progressBarBg">
+          <div class="progress-bar-fill" id="progressBar">
+            <div class="progress-handle"></div>
+          </div>
+        </div>
+        <div class="time-stamps">
+          <span id="currentTime">0:00</span>
+          <span id="durationTime">0:00</span>
+        </div>
+      </div>
+
+      <!-- Player Controls -->
+      <div class="player-controls">
+        <button class="btn-control"><i class="fa-solid fa-shuffle"></i></button>
+        
+        <!-- ปุ่มกรอย้อนกลับ 10 วินาที -->
+        <button class="btn-control" onclick="rewindAudio()"><i class="fa-solid fa-backward-step"></i></button>
+        
+        <!-- ปุ่มเล่น / หยุด -->
+        <button class="btn-control btn-play-pause" id="playPauseBtn" onclick="toggleAudio()">
+          <i class="fa-solid fa-play" id="playIcon"></i>
+        </button>
+        
+        <!-- ปุ่มกรอไปข้างหน้า 10 วินาที -->
+        <button class="btn-control" onclick="forwardAudio()"><i class="fa-solid fa-forward-step"></i></button>
+        
+        <button class="btn-control"><i class="fa-solid fa-repeat"></i></button>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: TRACKLIST MEMORIES ================= -->
+    <section class="playlist-section">
+      <div class="playlist-header">
+        <h3><i class="fa-solid fa-list-check"></i> TRACKLIST MEMORIES</h3>
+        <p>กดทีละเพลงเพื่อเปิดความทรงจำและคำอวยพรพิเศษ</p>
+      </div>
+
+      <div class="track-list">
+        <!-- Track Item 1 -->
+        <div class="track-item" onclick="openMemoryModal('track1')">
+          <div class="track-num">01</div>
+          <div class="track-thumb"><img src="03.jpg" alt="Track 1"></div>
+          <div class="track-meta">
+            <h4>Track 01:  HBD TO J 😊</h4>
+            <p>คำอวยพรวันเกิด</p>
+          </div>
+          <div class="track-action"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+
+        <!-- Track Item 2 -->
+        <div class="track-item" onclick="openMemoryModal('track2')">
+          <div class="track-num">02</div>
+          <div class="track-thumb"><img src="04.jpg" alt="Track 2"></div>
+          <div class="track-meta">
+            <h4>Track 02:Photo Booth 📸</h4>
+            <p>😘❤️💕</p>
+          </div>
+          <div class="track-action"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+
+        <!-- Track Item 3 -->
+        <div class="track-item" onclick="openMemoryModal('track3')">
+          <div class="track-num">03</div>
+          <div class="track-thumb"><img src="002.jpg" alt="Track 3"></div>
+          <div class="track-meta">
+            <h4>Track 03:😍</h4>
+            <p>คนอะไร สวยจังง😜</p>
+          </div>
+          <div class="track-action"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+
+        <!-- Track Item 4 -->
+        <div class="track-item" onclick="openMemoryModal('track4')">
+          <div class="track-num">04</div>
+          <div class="track-thumb"><img src="001.jpg" alt="Track 4"></div>
+          <div class="track-meta">
+            <h4>Track 04: 💌</h4>
+            <p>จดหมายบอกรัก จุ๊บๆ😘</p>
+          </div>
+          <div class="track-action"><i class="fa-solid fa-chevron-right"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <p>By Phonnarin Srichanwiang For Janjira Jari</p>
+    </footer>
+
+  </main>
+
+  <!-- ================= MODAL / POPUP FOR MEMORIES ================= -->
+  <div class="modal-overlay" id="memoryModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeMemoryModal()"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="modal-body" id="modalBody">
+        <!-- Content inserted dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music Audio Element -->
+  <audio id="bgMusic" src="จบ (Kiss).mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
